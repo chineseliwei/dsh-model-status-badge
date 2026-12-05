@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Model status badges",
+    "description": "Adds two small badges after every model name in the composer's model menu: connectivity (checking / connected / unstable / failed) and vision capability (a 'vision' chip when the model accepts image input). Where to look: open the model selector next to the message box and the dropdown rows carry the badges. Connectivity calls the probe endpoint of the locally installed dsh-model-connection-test plugin, so it sends one real request per model, at most once every 5 minutes per row and three at a time; vision capability is read from the local model catalog and needs no network. Credentials never leave the Host process. The AMD load chip drawn by dsh-amd-model-load is forwarded untouched, so AMD rows look exactly as before; disabling this plugin restores the plain model name plus the AMD chip.",
+    "detail": "docs/DETAIL.md"
+  },
+  "checking": "checking",
+  "ok": "connected",
+  "warn": "unstable",
+  "fail": "failed",
+  "vision": "vision",
+  "visionTitle": "Accepts image input",
+  "okTitle": "Connected",
+  "warnTitle": "Unstable",
+  "failTitle": "Failed",
+  "firstToken": "first",
+  "total": "total",
+  "recheckHint": "Tap to re-check now"
+}

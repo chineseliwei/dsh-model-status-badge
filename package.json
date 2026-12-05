@@ -1,0 +1,27 @@
+{
+  "name": "dsh-model-status-badge",
+  "version": "1.0.0",
+  "description": "Shows each model's live connectivity badge beside the composer model selector, reusing dsh-model-connection-test's probe endpoint. No credentials leave the Host.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["dsh", "deepseek-harness", "plugin", "models", "connectivity", "badge"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs", "README.md", "README.zh.md"],
+  "engines": { "dsh": ">=0.2.1" },
+  "peerDependencies": {
+    "dsh-model-connection-test": ">=1.0.0"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-model-selection"]
+    }
+  }
+}

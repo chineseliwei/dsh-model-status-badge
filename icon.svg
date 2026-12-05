@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Model status badge">
+  <rect x="6" y="11" width="15" height="5" rx="2.5" fill="#8b949e"/>
+  <circle cx="26.5" cy="13.5" r="3.5" fill="#3fb950"/>
+  <rect x="6" y="20" width="12" height="5" rx="2.5" fill="#8b949e"/>
+  <circle cx="26.5" cy="22.5" r="3.5" fill="#d29922"/>
+</svg>

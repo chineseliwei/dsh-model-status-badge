@@ -1,0 +1,4 @@
+- insert:
+    - id: model-status-badge
+      name: dsh-model-status-badge
+      config: {}
