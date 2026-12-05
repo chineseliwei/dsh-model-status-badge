@@ -6,6 +6,8 @@
 
 > 点一下角标，立即重测该模型。手机网页、桌面网页都能用。
 
+[GitHub](https://github.com/chineseliwei/dsh-model-status-badge) · [Gitee 镜像](https://gitee.com/chineseliwei/dsh)
+
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1-blue)](https://dsh.deepseek.ai)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](#开源许可)
 [![类型](https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-UI%20%E6%89%A9%E5%B1%95-orange)](#工作原理)
@@ -46,7 +48,9 @@
 # 1. 先装探测插件（若尚未安装）
 dsh plugin --profile <你的profile> add github:Willmylife/dsh-model-connection-test
 
-# 2. 安装本插件
+# 2. 安装本插件（二选一）
+dsh plugin --profile <你的profile> add github:chineseliwei/dsh-model-status-badge
+# 或 Gitee 镜像：
 dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
 ```
 

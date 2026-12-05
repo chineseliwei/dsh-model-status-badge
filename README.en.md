@@ -19,6 +19,9 @@ Rows with no verdict show **no badge at all** — opening the menu does not pain
 Requires DSH ≥ 0.2.1 and [`dsh-model-connection-test`](https://github.com/Willmylife/dsh-model-connection-test):
 
 ```sh
+# GitHub (primary)
+dsh plugin --profile <profile> add github:chineseliwei/dsh-model-status-badge
+# or Gitee mirror
 dsh plugin --profile <profile> add https://gitee.com/chineseliwei/dsh
 ```
 
