@@ -19,7 +19,7 @@ Rows with no verdict show **no badge at all** — opening the menu does not pain
 Requires DSH ≥ 0.2.1 and [`dsh-model-connection-test`](https://github.com/Willmylife/dsh-model-connection-test):
 
 ```sh
-dsh plugin --profile <profile> add <this repo>
+dsh plugin --profile <profile> add https://gitee.com/chineseliwei/dsh
 ```
 
 ## How it works
@@ -30,7 +30,7 @@ dsh plugin --profile <profile> add <this repo>
 - Rows rendered by `dsh-amd-model-load` are forwarded untouched — the AMD load chip keeps its exact appearance and behaviour.
 - Registers no `ctx` service, persists nothing, and never touches credentials.
 
-中文完整文档见 [README.zh.md](README.zh.md)。
+中文完整文档见 [README.md](README.md)。
 
 ## License
 
