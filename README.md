@@ -131,8 +131,9 @@ dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
 ├── locale/            中英文案 + 插件市场元数据
 ├── docs/              市场详情页文案与预览图
 ├── icon.svg           插件图标
-├── README.md          English readme（指向本文档）
-└── README.zh.md       本文档
+├── README.md          本文档（中文，Gitee/GitHub 主页默认渲染）
+├── README.en.md       English readme
+└── README.zh.md       指引桩（防双份漂移，指向 README.md）
 ```
 
 ## 兼容性
