@@ -1,36 +1,37 @@
-# dsh-model-status-badge  模型状态角标
+# dsh-model-status-badge
 
-#### Description
-DeepSeek Harness 插件：在对话输入框的模型选择列表里，为每个模型实时显示连通状态（已连通/不稳定/失败，点击角标可立即重测）与视觉能力（支持图片输入）角标。复用 dsh-model-connection-test 探测接口，不接触凭据，不破坏 AMD 负载角标。手机/桌面网页均可用。
+Adds two small badges after every model name in the composer's model selector: **connectivity** and **vision capability**.
 
-#### Software Architecture
-Software architecture description
+| Badge | Meaning |
+|---|---|
+| 🟢 connected | A minimal chat round-trip completed (hover for first/total latency) |
+| 🟡 unstable | Transient failure survived retries; may recover shortly |
+| 🔴 failed | Configuration-level failure (`AUTH`, `NO_ADAPTER`, …) |
+| ⚪ checking | Only while that one row is actively being probed |
+| 👁 vision | The model catalog explicitly lists `image` in `inputModalities` |
 
-#### Installation
+**Tap the badge** (phone-friendly) to force an immediate re-check of that row, even inside the 5-minute cache. The tap never bubbles to the row button, so it cannot select the model by accident; Enter and Space work too.
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+Rows with no verdict show **no badge at all** — opening the menu does not paint a grey "checking" pill on forty rows at once.
 
-#### Instructions
+## Install
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+Requires DSH ≥ 0.2.1 and [`dsh-model-connection-test`](https://github.com/Willmylife/dsh-model-connection-test):
 
-#### Contribution
+```sh
+dsh plugin --profile <profile> add <this repo>
+```
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+## How it works
 
+- Connectivity verdicts come from `dsh-model-connection-test`'s Host route `POST /model-connection-test/api/test` (a real `ping`, capped at 16 output tokens).
+- Vision data comes from this plugin's own Host route `GET /model-status-badge/api/models?provider=<id>`, which reads `llm.listModels(...).inputModalities` locally and never leaves the machine.
+- Verdicts cache for 5 minutes; probes run three at a time with an explicit budget (10s × 2 attempts, 30s client ceiling).
+- Rows rendered by `dsh-amd-model-load` are forwarded untouched — the AMD load chip keeps its exact appearance and behaviour.
+- Registers no `ctx` service, persists nothing, and never touches credentials.
 
-#### Gitee Feature
+中文完整文档见 [README.zh.md](README.zh.md)。
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## License
+
+[MIT](LICENSE)
