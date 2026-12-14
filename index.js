@@ -94,7 +94,7 @@ function parseAuthority(value) {
 }
 
 /** Whether a request authority is one of the deployment's declared ones. */
-trustedAuthority(host, trustedHosts) {
+function trustedAuthority(host, trustedHosts) {
   const hostUrl = parseAuthority(host);
   if (hostUrl === null || !Array.isArray(trustedHosts)) return false;
   return trustedHosts.some((entry) => {
