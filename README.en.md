@@ -16,7 +16,7 @@ Rows with no verdict show **no badge at all** — opening the menu does not pain
 
 ## Install
 
-Requires DSH ≥ 0.2.1 and [`dsh-model-connection-test`](https://github.com/Willmylife/dsh-model-connection-test):
+Requires DSH ≥ 0.2.1. Since v2.0 the probe is built in — no external plugin dependency.
 
 ```sh
 # GitHub (primary)
@@ -27,7 +27,7 @@ dsh plugin --profile <profile> add https://gitee.com/chineseliwei/dsh
 
 ## How it works
 
-- Connectivity verdicts come from `dsh-model-connection-test`'s Host route `POST /model-connection-test/api/test` (a real `ping`, capped at 16 output tokens).
+- Connectivity verdicts come from this plugin's own Host route `POST /model-status-badge/api/test`, which streams a real `ping` (capped at 16 output tokens) through `llm.stream`. No other plugin is required.
 - Vision data comes from this plugin's own Host route `GET /model-status-badge/api/models?provider=<id>`, which reads `llm.listModels(...).inputModalities` locally and never leaves the machine.
 - Verdicts cache for 5 minutes; probes run three at a time with an explicit budget (10s × 2 attempts, 30s client ceiling).
 - Rows rendered by `dsh-amd-model-load` are forwarded untouched — the AMD load chip keeps its exact appearance and behaviour.
