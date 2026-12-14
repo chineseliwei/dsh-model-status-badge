@@ -56,7 +56,11 @@ window.__ModuleLoader__.load({
     const AMD_ENTRY_ID = 'dsh-amd-model-load.modelrow';
     const PLACEMENT_OPTION = 'option';
 
-    const ROUTE_TEST = 'model-connection-test/api/test';
+    // v2.0: connectivity probing moved in-house. `model-status-badge/api/test`
+    // is implemented by this plugin's own Host half (same verdict shape the
+    // v1.x client consumed from dsh-model-connection-test), so the browser
+    // needs no peer plugin any more.
+    const ROUTE_TEST = 'model-status-badge/api/test';
     const ROUTE_MODELS = 'model-status-badge/api/models';
 
     /** Probes are slow end-to-end; run few at a time so the menu stays snappy. */
