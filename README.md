@@ -42,13 +42,10 @@
 
 ## 安装
 
-前置要求：**DSH ≥ 0.2.1**，并先安装探测插件 [`dsh-model-connection-test`](https://github.com/Willmylife/dsh-model-connection-test)。
+前置要求：**DSH ≥ 0.2.1**。v2.0 起连通探测已内置，**不再依赖任何外部插件**。
 
 ```sh
-# 1. 先装探测插件（若尚未安装）
-dsh plugin --profile <你的profile> add github:Willmylife/dsh-model-connection-test
-
-# 2. 安装本插件（二选一）
+# 安装本插件（二选一）
 dsh plugin --profile <你的profile> add github:chineseliwei/dsh-model-status-badge
 # 或 Gitee 镜像：
 dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
@@ -75,17 +72,17 @@ dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
 │   ├─ 连通角标：读本地缓存 / 点击强制重测 │
 │   └─ 视觉角标：读本地缓存的模态表        │
 └──────┬───────────────────┬───────────┘
-       │ POST /model-connection-test/api/test
+       │ POST /model-status-badge/api/test
        │   {provider, model, timeoutMs:10000, retries:1}
        │ GET /model-status-badge/api/models?provider=<id>
 ┌──────▼───────────────────▼───────────┐
-│ 宿主进程（凭据只在这里）                 │
-│   ├─ dsh-model-connection-test：真实探测 │
-│   └─ 本插件 Host 半：读 llm.listModels   │
+│ 宿主进程（凭据只在这里，v2.0 全内置）    │
+│   ├─ 本插件探测路由：llm.stream 真实探测 │
+│   └─ 本插件目录路由：读 llm.listModels   │
 └──────────────────────────────────────┘
 ```
 
-- **连通判定**复用 `dsh-model-connection-test` 的探测接口（对模型真实发起一次 `ping`，输出上限 16 token，全列表扫描只是个位数 token 量级）
+- **连通判定**由本插件自带（v2.0 起）——内置路由直接走宿主 `llm.stream` 对模型真实发起一次 `ping`，输出上限 16 token，全列表扫描只是个位数 token 量级
 - **视觉能力**来自本插件自己的 Host 路由，读宿主 `llm.listModels()` 的 `inputModalities`，每 10 分钟缓存一次，纯本机数据
 - 判定缓存 5 分钟；探测失败不写判定，因此失败后 60 秒内不会反复空跑
 
@@ -96,25 +93,21 @@ dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
 
 通常是免费模型源在限流冷却（429）。点它的角标立即重测，冷却期过了就会变绿。如果连点几次都是黄色，等几分钟再试。
 </details>
-
 <details>
 <summary><b>为什么有的模型显示「失败」？</b></summary>
 
 配置级错误：模型可能已下架、provider 未配置密钥、或没接适配器。重测仍红就是配置问题，不是网络抖动。
 </details>
-
 <details>
 <summary><b>为什么有的行没有角标？</b></summary>
 
-三种可能：还没轮到探测（并发 3 排队中，几秒后再看）、探测传输失败（静默，60 秒后自动重试）、或没装 `dsh-model-connection-test`（连通角标整组静默，属设计内降级）。
+两种可能：还没轮到探测（并发 3 排队中，几秒后再看）、探测传输失败（静默，60 秒后自动重试）。v2.0 起探测已内置，不存在缺插件的降级。
 </details>
-
 <details>
 <summary><b>AMD 模型的负载角标还在吗？</b></summary>
 
 在。本插件检测到 AMD 行时把渲染权完整交还给 `dsh-amd-model-load`，注入的 props 一个不少，外观行为零改动。停用本插件后列表恢复成「模型名 + AMD 负载角标」。
 </details>
-
 <details>
 <summary><b>探测会消耗 token 吗？</b></summary>
 
