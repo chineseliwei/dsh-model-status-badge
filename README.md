@@ -45,7 +45,6 @@
 前置要求：**DSH ≥ 0.2.1**。v2.0 起连通探测已内置，**不再依赖任何外部插件**。
 
 ```sh
-# 安装本插件（二选一）
 dsh plugin --profile <你的profile> add github:chineseliwei/dsh-model-status-badge
 # 或 Gitee 镜像：
 dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
@@ -93,21 +92,25 @@ dsh plugin --profile <你的profile> add https://gitee.com/chineseliwei/dsh
 
 通常是免费模型源在限流冷却（429）。点它的角标立即重测，冷却期过了就会变绿。如果连点几次都是黄色，等几分钟再试。
 </details>
+
 <details>
 <summary><b>为什么有的模型显示「失败」？</b></summary>
 
 配置级错误：模型可能已下架、provider 未配置密钥、或没接适配器。重测仍红就是配置问题，不是网络抖动。
 </details>
+
 <details>
 <summary><b>为什么有的行没有角标？</b></summary>
 
 两种可能：还没轮到探测（并发 3 排队中，几秒后再看）、探测传输失败（静默，60 秒后自动重试）。v2.0 起探测已内置，不存在缺插件的降级。
 </details>
+
 <details>
 <summary><b>AMD 模型的负载角标还在吗？</b></summary>
 
 在。本插件检测到 AMD 行时把渲染权完整交还给 `dsh-amd-model-load`，注入的 props 一个不少，外观行为零改动。停用本插件后列表恢复成「模型名 + AMD 负载角标」。
 </details>
+
 <details>
 <summary><b>探测会消耗 token 吗？</b></summary>
 
